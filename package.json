@@ -1,0 +1,49 @@
+{
+  "name": "rune-editor",
+  "version": "1.0.0",
+  "description": "Rune — a custom code editor with Flux language support",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [],
+  "author": "Blizzy-z",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "build": {
+    "appId": "com.blizzyz.rune",
+    "productName": "Rune",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Blizzy-z",
+      "repo": "rune-editor"
+    }
+  }
+}

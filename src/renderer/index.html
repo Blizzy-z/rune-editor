@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rune</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Title bar drag area -->
+    <div id="titlebar">
+      <div id="titlebar-drag"></div>
+      <div id="titlebar-title">Rune</div>
+      <div id="titlebar-actions">
+        <div id="update-badge" class="hidden">Update ready — <span id="install-update">Restart</span></div>
+      </div>
+    </div>
+
+    <div id="workspace">
+      <!-- Sidebar -->
+      <div id="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">EXPLORER</div>
+          <div id="file-tree">
+            <div class="sidebar-empty">No folder open</div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">FLUX DOCS</div>
+          <div id="docs-panel" class="hidden">
+            <div class="doc-item"><span class="keyword">mesh</span> "name" — define a 3D mesh</div>
+            <div class="doc-item"><span class="keyword">bone</span> "name" root=(x,y,z) tail=(x,y,z)</div>
+            <div class="doc-item"><span class="keyword">animate</span> "name" — animation block</div>
+            <div class="doc-item"><span class="keyword">frame</span> N: prop = value</div>
+            <div class="doc-item"><span class="keyword">material</span> "name" — material definition</div>
+            <div class="doc-item"><span class="keyword">scene</span> "name" — scene container</div>
+            <div class="doc-item"><span class="keyword">import</span> obj ← "path/file.obj"</div>
+            <div class="doc-item"><span class="keyword">export</span> gltf → "path/out.gltf"</div>
+            <div class="doc-item"><span class="keyword">bind</span> mesh="x" armature="y"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main editor area -->
+      <div id="editor-container">
+        <!-- Tabs -->
+        <div id="tabs-bar">
+          <div id="tabs-list"></div>
+          <button id="new-tab-btn" title="New File">+</button>
+        </div>
+
+        <!-- Monaco editor mount -->
+        <div id="monaco-editor"></div>
+
+        <!-- Status bar -->
+        <div id="statusbar">
+          <span id="status-lang">Flux</span>
+          <span id="status-pos">Ln 1, Col 1</span>
+          <span id="status-encoding">UTF-8</span>
+          <span id="status-errors"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monaco loader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
